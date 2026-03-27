@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarah Nayyar — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #F472B6;
+    --black: #0a0a0a;
+    --white: #f5f4f0;
+    --grey: #e8e7e3;
+    --dark-grey: #2a2a2a;
+    --text: #1a1a1a;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.1rem 3rem; display: flex; justify-content: space-between; align-items: center; background: var(--white); border-bottom: 1px solid rgba(0,0,0,0.07); }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.1em; color: var(--pink); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.73rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--dark-grey); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--pink); }
+
+  /* ── HERO ── */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 4rem; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 5rem 3rem 5rem 5rem; background: var(--white); }
+  .hero-script { font-family: 'Dancing Script', cursive; font-size: 1.25rem; color: var(--dark-grey); margin-bottom: 0.4rem; opacity: 0; animation: fadeUp 0.8s forwards 0.2s; }
+  .hero-name { font-family: 'Bebas Neue', sans-serif; font-size: clamp(5rem, 8.5vw, 9rem); line-height: 0.88; letter-spacing: 0.02em; color: var(--pink); opacity: 0; animation: fadeUp 0.8s forwards 0.4s; }
+  .hero-title { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 1.05rem; color: var(--dark-grey); margin-top: 1.1rem; margin-bottom: 1.8rem; letter-spacing: 0.04em; opacity: 0; animation: fadeUp 0.8s forwards 0.6s; }
+  .hero-bio { font-size: 0.88rem; line-height: 1.85; color: #666; max-width: 430px; font-weight: 300; opacity: 0; animation: fadeUp 0.8s forwards 0.8s; }
+  .hero-cta { margin-top: 2.2rem; display: flex; gap: 1rem; opacity: 0; animation: fadeUp 0.8s forwards 1s; flex-wrap: wrap; }
+
+  .btn-primary { background: var(--black); color: var(--white); padding: 0.7rem 1.8rem; font-size: 0.73rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--black); transition: all 0.25s; font-family: 'DM Sans', sans-serif; font-weight: 500; display: inline-block; }
+  .btn-primary:hover { background: var(--pink); border-color: var(--pink); }
+  .btn-outline { background: transparent; color: var(--black); padding: 0.7rem 1.8rem; font-size: 0.73rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border: 2px solid var(--black); transition: all 0.25s; font-family: 'DM Sans', sans-serif; font-weight: 500; display: inline-block; }
+  .btn-outline:hover { background: var(--black); color: var(--white); }
+
+  .hero-right { background: var(--black); display: grid; grid-template-rows: 1fr auto; position: relative; overflow: hidden; }
+  .hero-photo-area { display: flex; align-items: center; justify-content: center; padding: 5.5rem 3rem 2rem; }
+  .photo-placeholder { width: 260px; height: 340px; border: 2px dashed rgba(244,114,182,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; }
+  .photo-placeholder-text { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244,114,182,0.3); text-align: center; line-height: 1.7; padding: 0 1rem; }
+  .photo-placeholder-icon { font-size: 2.2rem; color: rgba(244,114,182,0.2); }
+
+  /* To use your photo, replace the .photo-placeholder div with:
+     <img src="your-photo.jpg" alt="Sarah Nayyar"
+          style="width:260px;height:340px;object-fit:cover;object-position:top;display:block;"> */
+
+  .hero-right-labels { padding: 1.5rem 3rem 3rem; }
+  .hero-right-label { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 5.5vw, 6rem); color: var(--pink); line-height: 1; opacity: 0; animation: fadeUp 0.8s forwards 0.5s; }
+  .hero-right-sub { font-family: 'Dancing Script', cursive; font-size: 1.3rem; color: rgba(255,255,255,0.35); margin-top: 0.3rem; opacity: 0; animation: fadeUp 0.8s forwards 0.7s; }
+  .hero-tag { position: absolute; top: 5.5rem; right: 3rem; font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.1); writing-mode: vertical-rl; }
+
+  /* ── GENERIC SECTION ── */
+  section { padding: 6rem 5rem; }
+  .section-label { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--pink); font-weight: 500; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.6rem; }
+  .section-label::after { content: ''; display: block; width: 36px; height: 1px; background: var(--pink); }
+  .section-heading { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.2rem, 5.5vw, 5.8rem); line-height: 0.95; letter-spacing: 0.02em; color: var(--black); }
+
+  /* ── SERVICES ── */
+  .services { background: var(--grey); }
+  .services-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 3.5rem; border: 1px solid rgba(0,0,0,0.09); }
+  .service-card { padding: 2.8rem; border-right: 1px solid rgba(0,0,0,0.09); transition: background 0.3s; }
+  .service-card:nth-child(2) { border-right: none; }
+  .service-card:hover { background: var(--white); }
+  .service-card-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--pink); opacity: 0.22; line-height: 1; margin-bottom: 0.8rem; }
+  .service-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.2rem; margin-bottom: 1.3rem; color: var(--black); }
+  .service-list { list-style: none; }
+  .service-list li { font-size: 0.83rem; font-weight: 300; color: #555; padding: 0.4rem 0; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; align-items: center; gap: 0.5rem; }
+  .service-list li::before { content: '→'; color: var(--pink); font-size: 0.68rem; flex-shrink: 0; }
+
+  /* ── EDUCATION ── */
+  .education { background: var(--white); }
+  .edu-card { margin-top: 3.5rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start; border-top: 2px solid var(--pink); padding-top: 2rem; max-width: 680px; }
+  .edu-institution { font-family: 'DM Serif Display', serif; font-size: 1.35rem; color: var(--black); margin-bottom: 0.3rem; }
+  .edu-degree { font-size: 0.85rem; font-weight: 500; color: var(--dark-grey); margin-bottom: 0.45rem; }
+  .edu-desc { font-size: 0.8rem; color: #888; font-weight: 300; line-height: 1.7; }
+  .edu-year { font-family: 'Bebas Neue', sans-serif; font-size: 1.05rem; letter-spacing: 0.08em; color: var(--pink); white-space: nowrap; }
+
+  /* ── EXPERIENCE ── */
+  .experience { background: var(--black); color: var(--white); }
+  .experience .section-heading { color: var(--pink); }
+  .experience .section-label { color: rgba(255,255,255,0.3); }
+  .experience .section-label::after { background: rgba(255,255,255,0.12); }
+  .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 4rem; }
+  .exp-card { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; }
+  .exp-company { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: var(--pink); margin-bottom: 0.15rem; }
+  .exp-role { font-size: 0.63rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 0.9rem; font-weight: 500; }
+
+  /* Instagram button on experience cards */
+  .exp-ig-btn {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    text-decoration: none; font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--pink); border: 1px solid rgba(244,114,182,0.35);
+    padding: 0.38rem 0.85rem; margin-bottom: 1.4rem;
+    transition: all 0.22s;
+  }
+  .exp-ig-btn:hover { background: var(--pink); color: var(--black); border-color: var(--pink); }
+  .exp-ig-btn svg { width: 12px; height: 12px; fill: currentColor; flex-shrink: 0; }
+
+  .exp-overview { font-size: 0.85rem; line-height: 1.85; color: rgba(255,255,255,0.52); font-weight: 300; margin-bottom: 1.8rem; }
+  .exp-section { margin-bottom: 1.6rem; }
+  .exp-section-title { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pink); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+  .exp-section-title::after { content: ''; flex: 1; height: 1px; background: rgba(244,114,182,0.18); }
+  .exp-sub-campaign { margin-bottom: 1rem; padding-left: 0.85rem; border-left: 2px solid rgba(244,114,182,0.22); }
+  .exp-campaign-name { font-size: 0.78rem; font-weight: 500; color: rgba(255,255,255,0.7); margin-bottom: 0.22rem; }
+  .exp-campaign-desc { font-size: 0.79rem; line-height: 1.75; color: rgba(255,255,255,0.38); font-weight: 300; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li { font-size: 0.82rem; line-height: 1.75; color: rgba(255,255,255,0.48); font-weight: 300; padding: 0.28rem 0; display: flex; gap: 0.6rem; }
+  .exp-bullets li::before { content: '–'; color: var(--pink); flex-shrink: 0; }
+  .impact-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.2rem; }
+  .impact-pill { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid rgba(244,114,182,0.28); color: var(--pink); padding: 0.22rem 0.6rem; }
+
+  /* ── PROJECTS ── */
+  .projects { background: var(--white); }
+  .project-item { display: grid; grid-template-columns: 70px 1fr 1fr; gap: 2rem; align-items: start; padding: 2.3rem 0; border-bottom: 1px solid rgba(0,0,0,0.07); transition: padding-left 0.2s; }
+  .project-item:hover { padding-left: 0.8rem; }
+  .project-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.2rem; color: var(--pink); opacity: 0.2; line-height: 1; }
+  .project-name { font-family: 'DM Serif Display', serif; font-size: 1.7rem; color: var(--black); margin-bottom: 0.35rem; }
+  .project-tag { display: inline-block; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--pink); color: var(--pink); padding: 0.18rem 0.6rem; font-weight: 500; }
+  .project-desc { font-size: 0.85rem; line-height: 1.85; color: #666; font-weight: 300; padding-top: 0.3rem; }
+
+  /* ── SKILLS ── */
+  .skills { background: var(--grey); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3.5rem; }
+  .skills-group h3 { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 1.05rem; margin-bottom: 1.3rem; color: var(--black); border-bottom: 2px solid var(--pink); padding-bottom: 0.4rem; display: inline-block; }
+  .skill-tag { display: inline-block; font-size: 0.73rem; font-weight: 400; border: 1px solid rgba(0,0,0,0.12); padding: 0.35rem 0.85rem; margin: 0.25rem 0.2rem; background: var(--white); transition: all 0.2s; cursor: default; }
+  .skill-tag:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+
+  /* ── COLLABS ── */
+  .collabs { background: var(--white); }
+  .collab-intro { font-size: 0.82rem; color: #999; font-weight: 300; margin-top: 0.6rem; }
+  .collab-marquee { margin-top: 2.5rem; overflow: hidden; border-top: 1px solid rgba(0,0,0,0.07); border-bottom: 1px solid rgba(0,0,0,0.07); padding: 1.2rem 0; }
+  .collab-track { display: flex; gap: 2.5rem; animation: marquee 30s linear infinite; width: max-content; align-items: center; }
+  .collab-track:hover { animation-play-state: paused; }
+  .collab-btn { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.1em; color: #bbb; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid transparent; padding: 0.18rem 0.55rem; transition: color 0.2s, border-color 0.2s; }
+  .collab-btn:hover { color: var(--pink); border-color: rgba(244,114,182,0.3); }
+  .collab-btn .arrow { font-size: 0.72rem; opacity: 0; transition: opacity 0.2s; }
+  .collab-btn:hover .arrow { opacity: 1; }
+  .collab-divider { color: #e0e0e0; font-size: 0.7rem; }
+
+  .collab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 0.85rem; margin-top: 2.5rem; }
+  .collab-card { border: 1px solid rgba(0,0,0,0.09); padding: 1.15rem 1rem; text-align: center; text-decoration: none; color: var(--text); transition: all 0.22s; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+  .collab-card:hover { border-color: var(--pink); background: #fdf2f8; transform: translateY(-2px); }
+  .collab-card-name { font-family: 'Bebas Neue', sans-serif; font-size: 0.88rem; letter-spacing: 0.1em; color: var(--dark-grey); transition: color 0.2s; }
+  .collab-card:hover .collab-card-name { color: var(--pink); }
+  .collab-card-handle { font-size: 0.6rem; color: #bbb; letter-spacing: 0.04em; }
+  .collab-card-ig { font-size: 0.6rem; color: rgba(244,114,182,0.45); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.1rem; }
+
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--black); color: var(--white); text-align: center; padding: 8rem 5rem; }
+  .contact .section-label { justify-content: center; color: rgba(255,255,255,0.28); }
+  .contact .section-label::after { display: none; }
+  .contact .section-heading { color: var(--white); margin-top: 0.4rem; }
+  .contact-script { font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--pink); margin-top: -0.3rem; margin-bottom: 3rem; }
+  .contact-links { display: flex; justify-content: center; gap: 3.5rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .contact-item { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-decoration: none; color: inherit; }
+  .contact-item-label { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.22); font-weight: 500; }
+  .contact-item-value { font-size: 0.92rem; color: rgba(255,255,255,0.7); font-weight: 300; transition: color 0.2s; }
+  .contact-item:hover .contact-item-value { color: var(--pink); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--black); color: rgba(255,255,255,0.18); text-align: center; padding: 1.4rem; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,0.04); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-d1 { transition-delay: 0.15s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 5.5rem 1.8rem 2.5rem; }
+    .hero-right { min-height: 50vh; }
+    section { padding: 4rem 1.8rem; }
+    .services-grid, .exp-grid, .skills-grid { grid-template-columns: 1fr; }
+    .project-item { grid-template-columns: 55px 1fr; }
+    .project-desc { grid-column: 2; }
+    .collab-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    .contact { padding: 5rem 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SN</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#collabs">Collabs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about" style="padding:0">
+  <div class="hero-left">
+    <p class="hero-script">Content Creator & Creative Marketing Manager</p>
+    <h1 class="hero-name">SARAH<br>NAYYAR</h1>
+    <p class="hero-title">Brand storytelling · Social media · Content creation</p>
+    <p class="hero-bio">I create aesthetically driven, high-converting content while managing strategy, campaigns, and analytics for brands. My work blends creativity with data-backed marketing decisions to build strong digital presence and meaningful brand connections.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Work With Me</a>
+      <a href="#projects" class="btn-outline">View Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-tag">Portfolio 2025</div>
+    <div class="hero-photo-area">
+      
+        <!-- ADD YOUR PHOTO: Replace the div below with — -->
+        <img src="sarahnayyar.jpg" alt="Sarah Nayyar"
+             style="width:260px;height:340px;object-fit:cover;object-position:top;display:block;">
+     
+      <!-- <div class="photo-placeholder">
+        <div class="photo-placeholder-icon">◻</div>
+        <div class="photo-placeholder-text">Your photo here<br><span style="font-size:0.52rem;opacity:0.5;">260 × 340 px recommended</span></div>
+      </div> -->
+    </div>
+    <div class="hero-right-labels">
+      <div class="hero-right-label">CONTENT<br>CREATOR</div>
+      <div class="hero-right-sub">& Marketing Manager</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What I Do</div>
+  <h2 class="section-heading">SERVICES</h2>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-card-num">01</div>
+      <h3>Content Creation</h3>
+      <ul class="service-list">
+        <li>Fashion &amp; lifestyle reels</li>
+        <li>Brand storytelling &amp; UGC</li>
+        <li>Trend-based short-form videos</li>
+        <li>Aesthetic product shoots</li>
+        <li>Scriptwriting &amp; hooks</li>
+        <li>On-camera presence &amp; brand representation</li>
+        <li>Visual storytelling &amp; aesthetics</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-card-num">02</div>
+      <h3>Marketing &amp; Strategy</h3>
+      <ul class="service-list">
+        <li>Social media planning &amp; execution</li>
+        <li>Campaign ideation &amp; execution</li>
+        <li>Content calendars &amp; scheduling</li>
+        <li>Performance analysis</li>
+        <li>Influencer &amp; collaboration marketing</li>
+        <li>Brand positioning &amp; storytelling</li>
+        <li>Audience engagement &amp; growth</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="section-label">Background</div>
+  <h2 class="section-heading">EDUCATION</h2>
+  <div class="edu-card reveal">
+    <div>
+      <div class="edu-institution">Manipal University Jaipur</div>
+      <div class="edu-degree">B.Tech in Computer Science (Data Science)</div>
+      <div class="edu-desc">Focused on analytics, consumer behavior, digital metrics &amp; data-driven decision-making.</div>
+    </div>
+    <div class="edu-year">2023–2027</div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-label">Work</div>
+  <h2 class="section-heading">EXPERIENCE</h2>
+  <div class="exp-grid">
+
+    <!-- BHURSA'S -->
+    <div class="exp-card reveal">
+      <div class="exp-company">bhursa's</div>
+      <div class="exp-role">Marketing Manager · Café &amp; Beverage Brand</div>
+      <a class="exp-ig-btn" href="https://www.instagram.com/bhursas_india" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @bhursas_india ↗
+      </a>
+      <p class="exp-overview">Led end-to-end marketing and brand development for Bhursa's Café, working across both digital and on-ground strategies. The role encompassed building a cohesive brand identity, increasing customer footfall, and executing campaigns that drove sustained engagement and long-term customer retention.</p>
+
+      <div class="exp-section">
+        <div class="exp-section-title">Social Media &amp; Content Strategy</div>
+        <ul class="exp-bullets">
+          <li>Planned and built the café's social media presence from the ground up across Instagram</li>
+          <li>Created and managed a consistent pipeline of reels, posts, and stories centred around food, ambience, and customer experience</li>
+          <li>Developed brand-aligned captions and content structures to maintain tone consistency</li>
+        </ul>
+      </div>
+
+      <div class="exp-section">
+        <div class="exp-section-title">Campaign Planning &amp; Execution</div>
+        <div class="exp-sub-campaign">
+          <div class="exp-campaign-name">Drink Ambassador Campaign</div>
+          <div class="exp-campaign-desc">Identified and elevated signature beverages as brand ambassadors. Developed targeted storytelling content to drive product-specific awareness and menu exploration.</div>
+        </div>
+        <div class="exp-sub-campaign">
+          <div class="exp-campaign-name">Full Menu Promotion Strategy</div>
+          <div class="exp-campaign-desc">Designed a structured promotional calendar ensuring balanced visibility across all food and beverage offerings through curated reels and aesthetic-driven posts.</div>
+        </div>
+        <div class="exp-sub-campaign">
+          <div class="exp-campaign-name">Loyalty Programme — "Buy 5, Get 1 Free"</div>
+          <div class="exp-campaign-desc">Introduced a stamp card system to incentivise repeat visits, promoted across both in-store touchpoints and digital platforms to build sustained customer retention.</div>
+        </div>
+        <div class="exp-sub-campaign">
+          <div class="exp-campaign-name">"7 Days, 7 Cups — Art of the Day"</div>
+          <div class="exp-campaign-desc">Conceptualised a week-long series featuring a different signature drink daily. Focused on visual storytelling and daily audience interaction to drive consistent footfall and engagement.</div>
+        </div>
+      </div>
+
+      <div class="exp-section">
+        <div class="exp-section-title">Influencer &amp; Community Marketing</div>
+        <ul class="exp-bullets">
+          <li>Collaborated with local influencers for café visits, reviews, and barter-based promotional content</li>
+          <li>Managed end-to-end coordination of deliverables with external content creators</li>
+          <li>Built a community-driven brand presence to strengthen local affinity and word-of-mouth growth</li>
+        </ul>
+      </div>
+
+      <div class="exp-section">
+        <div class="exp-section-title">Offline Marketing &amp; Operations</div>
+        <ul class="exp-bullets">
+          <li>Contributed to in-café branding initiatives and experiential promotional concepts</li>
+          <li>Assisted in backend operations including vendor coordination and bulk purchasing decisions</li>
+          <li>Developed a practical understanding of how marketing strategy integrates with real business operations</li>
+        </ul>
+      </div>
+
+      <div class="impact-pills">
+        <span class="impact-pill">Brand Identity</span>
+        <span class="impact-pill">Digital Growth</span>
+        <span class="impact-pill">Campaign Execution</span>
+        <span class="impact-pill">Customer Retention</span>
+        <span class="impact-pill">Influencer Marketing</span>
+      </div>
+    </div>
+
+    <!-- LIILO -->
+    <div class="exp-card reveal reveal-d1">
+      <div class="exp-company">liilo studio</div>
+      <div class="exp-role">Creative Marketing Manager · Fashion &amp; Clothing Brand</div>
+      <a class="exp-ig-btn" href="https://www.instagram.com/liilo.studio" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @liilo.studio ↗
+      </a>
+      <p class="exp-overview">At Liilo Studio, I operated at the intersection of creative marketing, fashion branding, and content creation — contributing to both the brand's visual identity and its digital growth. The role provided deep exposure to the full lifecycle of a fashion label, from design conception through to consumer-facing storytelling.</p>
+
+      <div class="exp-section">
+        <div class="exp-section-title">Creative Direction &amp; Brand Identity</div>
+        <ul class="exp-bullets">
+          <li>Contributed to defining and maintaining the brand's visual identity, aesthetic direction, and overall tone across platforms</li>
+          <li>Ensured consistency across all content, styling, and digital touchpoints</li>
+          <li>Advised on how design decisions influenced brand perception and audience engagement</li>
+        </ul>
+      </div>
+
+      <div class="exp-section">
+        <div class="exp-section-title">Social Media &amp; Content Creation</div>
+        <ul class="exp-bullets">
+          <li>Planned and created content aligned with current fashion trends and the brand's established identity</li>
+          <li>Featured as on-camera talent, acting as a face of the brand across digital platforms</li>
+          <li>Developed reels and posts showcasing collections, styling narratives, and brand storytelling</li>
+        </ul>
+      </div>
+
+      <div class="exp-section">
+        <div class="exp-section-title">Shoot Planning &amp; Execution</div>
+        <ul class="exp-bullets">
+          <li>Assisted in planning and executing photoshoots for website updates and new collection launches</li>
+          <li>Coordinated outfit selection, styling direction, and visual composition across all shoots</li>
+          <li>Curated final visual assets for deployment across social media and the brand's website</li>
+        </ul>
+      </div>
+
+      <div class="exp-section">
+        <div class="exp-section-title">Design &amp; Fashion Exposure</div>
+        <ul class="exp-bullets">
+          <li>Gained hands-on exposure to clothing design, silhouette development, and garment detailing</li>
+          <li>Developed an understanding of colour palettes, fabric textures, and how design choices shape the final product</li>
+          <li>Accompanied the team in fabric sourcing and material selection, learning quality assessment and supply decisions</li>
+        </ul>
+      </div>
+
+      <div class="exp-section">
+        <div class="exp-section-title">Campaigns &amp; Collaborations</div>
+        <ul class="exp-bullets">
+          <li>Assisted in planning and executing seasonal collection launches and promotional campaigns</li>
+          <li>Contributed to influencer collaborations and brand visibility strategies</li>
+          <li>Supported backend brand operations, gaining a holistic understanding of how a fashion label functions end-to-end</li>
+        </ul>
+      </div>
+
+      <div class="impact-pills">
+        <span class="impact-pill">Creative Direction</span>
+        <span class="impact-pill">Fashion Branding</span>
+        <span class="impact-pill">Shoot Production</span>
+        <span class="impact-pill">Visual Storytelling</span>
+        <span class="impact-pill">Collection Launches</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-label">Work</div>
+  <h2 class="section-heading">PROJECTS</h2>
+  <div style="margin-top:3.5rem;">
+    <div class="project-item reveal">
+      <div class="project-num">01</div>
+      <div>
+        <div class="project-name">bhursa's</div>
+        <span class="project-tag">Café · Marketing</span>
+      </div>
+      <div class="project-desc">Led multiple marketing campaigns including drink ambassador selection, full-menu promotions, a loyalty programme, and the creative weekly series "7 Days, 7 Cups" to increase engagement, repeat visits, and brand recall.</div>
+    </div>
+    <div class="project-item reveal">
+      <div class="project-num">02</div>
+      <div>
+        <div class="project-name">liilo studio</div>
+        <span class="project-tag">Fashion · Branding</span>
+      </div>
+      <div class="project-desc">Worked on creative marketing and brand development for a clothing label, contributing to front-facing content, shoot production, and behind-the-scenes fashion operations — from fabric sourcing to collection launch campaigns.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-heading">MY SKILLS</h2>
+  <div class="skills-grid reveal">
+    <div class="skills-group">
+      <h3>Content Creation &amp; Creative</h3>
+      <div>
+        <span class="skill-tag">Short-form video (Reels)</span>
+        <span class="skill-tag">Trend research</span>
+        <span class="skill-tag">Content ideation</span>
+        <span class="skill-tag">On-camera presence</span>
+        <span class="skill-tag">Visual storytelling</span>
+        <span class="skill-tag">Aesthetic direction</span>
+        <span class="skill-tag">Product &amp; lifestyle shoots</span>
+        <span class="skill-tag">Scriptwriting &amp; hooks</span>
+        <span class="skill-tag">Fashion &amp; lifestyle content</span>
+      </div>
+    </div>
+    <div class="skills-group">
+      <h3>Marketing &amp; Social Strategy</h3>
+      <div>
+        <span class="skill-tag">Social media strategy</span>
+        <span class="skill-tag">Campaign ideation</span>
+        <span class="skill-tag">Campaign execution</span>
+        <span class="skill-tag">Brand positioning</span>
+        <span class="skill-tag">Brand storytelling</span>
+        <span class="skill-tag">Influencer marketing</span>
+        <span class="skill-tag">Collaboration marketing</span>
+        <span class="skill-tag">Content calendars</span>
+        <span class="skill-tag">Audience engagement</span>
+        <span class="skill-tag">Performance analysis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLABORATIONS -->
+<section class="collabs" id="collabs">
+  <div class="section-label">Brands</div>
+  <h2 class="section-heading">COLLABORATIONS</h2>
+  <p class="collab-intro">Brands I've worked with — hover to pause, click to visit.</p>
+
+  <!-- Scrolling marquee -->
+  <div class="collab-marquee">
+    <div class="collab-track">
+      <a class="collab-btn" href="https://www.instagram.com/garageculture.in" target="_blank" rel="noopener">GARAGECULTURE <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/flyingcarts.insta" target="_blank" rel="noopener">FLYINGCARTS <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/saxonbags" target="_blank" rel="noopener">SAXONBAGS <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/purvajaofficial" target="_blank" rel="noopener">PURVAJA <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/loviacollection_" target="_blank" rel="noopener">LOVIACOLLECTIONS <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/houseofgoatofficial" target="_blank" rel="noopener">HOUSE OF GOAT <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/nailsbypreetii" target="_blank" rel="noopener">NAILS BY PREETI <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/wo._.lamhe" target="_blank" rel="noopener">WO LAMHE <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/grainzbyvitalicious" target="_blank" rel="noopener">GRAINZZ <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/midori.india" target="_blank" rel="noopener">MIDORI <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/thepinkfalconjaipur" target="_blank" rel="noopener">THE PINK FALCON <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/postrd.in" target="_blank" rel="noopener">POSTRD <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/bantrick_2021" target="_blank" rel="noopener">BANTRICK <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <!-- duplicate for seamless loop -->
+      <a class="collab-btn" href="https://www.instagram.com/garageculture.in" target="_blank" rel="noopener">GARAGECULTURE <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/flyingcarts.insta" target="_blank" rel="noopener">FLYINGCARTS <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/saxonbags" target="_blank" rel="noopener">SAXONBAGS <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/purvajaofficial" target="_blank" rel="noopener">PURVAJA <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/loviacollection_" target="_blank" rel="noopener">LOVIACOLLECTIONS <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/houseofgoatofficial" target="_blank" rel="noopener">HOUSE OF GOAT <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/nailsbypreetii" target="_blank" rel="noopener">NAILS BY PREETI <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/wo._.lamhe" target="_blank" rel="noopener">WO LAMHE <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/grainzbyvitalicious" target="_blank" rel="noopener">GRAINZZ <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/midori.india" target="_blank" rel="noopener">MIDORI <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/thepinkfalconjaipur" target="_blank" rel="noopener">THE PINK FALCON <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/postrd.in" target="_blank" rel="noopener">POSTRD <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+      <a class="collab-btn" href="https://www.instagram.com/bantrick_2021" target="_blank" rel="noopener">BANTRICK <span class="arrow">↗</span></a><span class="collab-divider">✦</span>
+    </div>
+  </div>
+
+  <!-- Grid cards -->
+  <div class="collab-grid reveal">
+    <a class="collab-card" href="https://www.instagram.com/garageculture.in" target="_blank" rel="noopener"><div class="collab-card-name">Garage Culture</div><div class="collab-card-handle">@garageculture.in</div><div class="collab-card-ig">Instagram ↗</div></a>
+    <a class="collab-card" href="https://www.instagram.com/flyingcarts.insta" target="_blank" rel="noopener"><div class="collab-card-name">Flying Carts</div><div class="collab-card-handle">@flyingcarts.insta</div><div class="collab-card-ig">Instagram ↗</div></a>
+    <a class="collab-card" href="https://www.instagram.com/saxonbags" target="_blank" rel="noopener"><div class="collab-card-name">Saxon Bags</div><div class="collab-card-handle">@saxonbags</div><div class="collab-card-ig">Instagram ↗</div></a>
+    <a class="collab-card" href="https://www.instagram.com/purvajaofficial" target="_blank" rel="noopener"><div class="collab-card-name">Purvaja Official</div><div class="collab-card-handle">@purvajaofficial</div><div class="collab-card-ig">Instagram ↗</div></a>
+    <a class="collab-card" href="https://www.instagram.com/loviacollection_" target="_blank" rel="noopener"><div class="collab-card-name">Lovia Collections</div><div class="collab-card-handle">@loviacollection_</div><div class="collab-card-ig">Instagram ↗</div></a>
+    <a class="collab-card" href="https://www.instagram.com/houseofgoatofficial" target="_blank" rel="noopener"><div class="collab-card-name">House of Goat</div><div class="collab-card-handle">@houseofgoatofficial</div><div class="collab-card-ig">Instagram ↗</div></a>
+    <a class="collab-card" href="https://www.instagram.com/nailsbypreetii" target="_blank" rel="noopener"><div class="collab-card-name">Nails by Preeti</div><div class="collab-card-handle">@nailsbypreetii</div><div class="collab-card-ig">Instagram ↗</div></a>
+    <a class="collab-card" href="https://www.instagram.com/wo._.lamhe" target="_blank" rel="noopener"><div class="collab-card-name">Wo Lamhe</div><div class="collab-card-handle">@wo._.lamhe</div><div class="collab-card-ig">Instagram ↗</div></a>
+    <a class="collab-card" href="https://www.instagram.com/grainzbyvitalicious" target="_blank" rel="noopener"><div class="collab-card-name">Grainzz</div><div class="collab-card-handle">@grainzbyvitalicious</div><div class="collab-card-ig">Instagram ↗</div></a>
+    <a class="collab-card" href="https://www.instagram.com/midori.india" target="_blank" rel="noopener"><div class="collab-card-name">Midori India</div><div class="collab-card-handle">@midori.india</div><div class="collab-card-ig">Instagram ↗</div></a>
+    <a class="collab-card" href="https://www.instagram.com/thepinkfalconjaipur" target="_blank" rel="noopener"><div class="collab-card-name">The Pink Falcon</div><div class="collab-card-handle">@thepinkfalconjaipur</div><div class="collab-card-ig">Instagram ↗</div></a>
+    <a class="collab-card" href="https://www.instagram.com/postrd.in" target="_blank" rel="noopener"><div class="collab-card-name">Postrd</div><div class="collab-card-handle">@postrd.in</div><div class="collab-card-ig">Instagram ↗</div></a>
+    <a class="collab-card" href="https://www.instagram.com/bantrick_2021" target="_blank" rel="noopener"><div class="collab-card-name">Bantrick</div><div class="collab-card-handle">@bantrick_2021</div><div class="collab-card-ig">Instagram ↗</div></a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get in touch</div>
+  <h2 class="section-heading">LET'S WORK</h2>
+  <div class="contact-script">together</div>
+  <div class="contact-links">
+    <a href="tel:+918295061614" class="contact-item">
+      <span class="contact-item-label">Phone</span>
+      <span class="contact-item-value">+91 82950 61614</span>
+    </a>
+    <a href="mailto:sarahnayyar29@gmail.com" class="contact-item">
+      <span class="contact-item-label">Email</span>
+      <span class="contact-item-value">sarahnayyar29@gmail.com</span>
+    </a>
+    <a href="https://instagram.com/sarahnayyar29" target="_blank" rel="noopener" class="contact-item">
+      <span class="contact-item-label">Instagram</span>
+      <span class="contact-item-value">@sarahnayyar29</span>
+    </a>
+  </div>
+  <a href="mailto:sarahnayyar29@gmail.com" class="btn-primary">Send a Message</a>
+</section>
+
+<footer>© 2025 Sarah Nayyar · Content Creator &amp; Creative Marketing Manager</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.07 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
